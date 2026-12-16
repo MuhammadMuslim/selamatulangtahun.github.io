@@ -4,14 +4,14 @@ $(window).load(function(){
 });
 $('document').ready(function(){
 
-	var TOTAL = 11;       // R A W I M I H A R T I
+	var TOTAL = $('.balloons').length;  // jumlah balon = jumlah huruf nama
 	var settled = false;  // true setelah tombol "Selamat Ulang Tahun" ditekan
 
 	// Hitung ukuran balon & susunan baris sesuai lebar layar
-	// Layar lebar: 1 baris (RAWIMIHARTI). Layar sempit: 2 baris (RAWI / MIHARTI)
+	// Nama pendek (sampai 7 huruf) atau layar lebar: 1 baris. Nama panjang di layar sempit: 2 baris
 	function layoutInfo(){
 		var W = $(window).width();
-		var rows = (W >= 1150) ? [11] : [4, 7];
+		var rows = (W >= 1150 || TOTAL <= 7) ? [TOTAL] : [4, TOTAL - 4];
 		var widest = Math.max.apply(null, rows);
 		var s = Math.min(100, Math.floor((W - 20) / widest));
 		return {W: W, rows: rows, s: s};
@@ -33,7 +33,7 @@ $('document').ready(function(){
 		});
 	}
 
-	// Susun 11 balon membentuk tulisan RAWIMIHARTI
+	// Susun balon membentuk tulisan nama
 	function settle(duration){
 		var l = layoutInfo();
 		var h = Math.round(l.s * 1.83);
